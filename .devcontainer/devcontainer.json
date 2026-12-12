@@ -1,0 +1,18 @@
+{
+  "name": "Ubuntu Desktop with Brave",
+  "image": "microsoft.com",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "vscode",
+      "webPort": "6080"
+    }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y curl && sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave.com && echo 'deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg] https://brave.com stable main' | sudo tee /etc/apt/sources.list.d/brave-browser-release.list && sudo apt-get update && sudo apt-get install -y brave-browser",
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Desktop (noVNC)",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
